@@ -1,0 +1,22 @@
+task: aveni_polyai_nlu
+dataset_path: aveni-ai/aveni-bench-polyai-nlu
+output_type: generate_until
+test_split: test
+num_fewshot: 0
+doc_to_text: "Customer message: {{text}}\n\nPossible intents:\n{% set candidates = intents + (distractors | sum(start=[])) %}{% for c in candidates %}- {{c}}{% if descriptions[c] %}: {{descriptions[c]}}{% endif %}\n{% endfor %}\nRespond with only the intent name from the list above, nothing else:"
+doc_to_target: "{{intents[0]}}"
+generation_kwargs:
+  until:
+    - "\n"
+    - "<|im_end|>"
+    - "</s>"
+    - "<|endoftext|>"
+  max_gen_toks: 20
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+    ignore_case: true
+    ignore_punctuation: true
+metadata:
+  version: 1.0

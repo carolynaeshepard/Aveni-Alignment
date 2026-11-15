@@ -1,0 +1,14 @@
+task: aveni_banking77
+dataset_path: aveni-ai/aveni-bench-banking77
+output_type: multiple_choice
+test_split: test
+num_fewshot: 0
+doc_to_text: "{{text}}\nWhich of the following best describes the intent?\nA: {{A}}\nB: {{B}}\nC: {{C}}\nD: {{D}}\nAnswer:"
+doc_to_choice: ["A", "B", "C", "D"]
+doc_to_target: "{{label}}"
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

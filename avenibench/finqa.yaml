@@ -1,0 +1,20 @@
+task: aveni_finqa
+dataset_path: aveni-ai/aveni-bench-finqa
+output_type: generate_until
+test_split: test
+num_fewshot: 0
+doc_to_text: "{{pre_text | join(' ')}}\n{{post_text | join(' ')}}\nQuestion: {{qa['question']}}\nAnswer with a single number only. Do not explain."
+doc_to_target: "{{qa['answer'] | string}}"
+generation_kwargs:
+  until:
+    - "\n"
+    - "<|im_end|>"
+    - "</s>"
+    - "<|endoftext|>"
+  max_gen_toks: 50
+metric_list:
+  - metric: numerical_identity
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

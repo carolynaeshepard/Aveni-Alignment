@@ -1,0 +1,20 @@
+task: aveni_tat_hqa
+dataset_path: aveni-ai/aveni-bench-tat-hqa
+output_type: generate_until
+test_split: test
+num_fewshot: 4
+doc_to_text: "{{context}}\nQuestion: {{question}}\nAnswer as briefly as possible."
+doc_to_target: "{{answer[0]}}"
+generation_kwargs:
+  until:
+    - "\n"
+    - "<|im_end|>"
+    - "</s>"
+    - "<|endoftext|>"
+  max_gen_toks: 100
+metric_list:
+  - metric: list_match
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0
